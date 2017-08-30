@@ -1,8 +1,12 @@
-# Introduction
+# Introduction | はじめに
 
 Docker for Windows を使って環境構築する手順を説明します．
 
-# Requirement
+# Reference | 参考文献
+
+- [Docker ドキュメント日本語化プロジェクト — Docker\-docs\-ja 1\.13\.RC ドキュメント](http://docs.docker.jp/index.html)
+
+# Requirements | 要件
 
 - Computer
   - Enable VT-x Virtualization with BIOS setting
@@ -11,6 +15,61 @@ Docker for Windows を使って環境構築する手順を説明します．
   - Install [Docker for Windows](https://docs.docker.com/docker-for-windows/install/)
     - I recommend to install **stable** version
 - Windows 10 Home (64 bit), or lower grade OS
-  - Install [Docker Toolbox]()
+  - Install [Docker Toolbox](https://docs.docker.com/toolbox/toolbox_install_windows/)
     - It automatically install VirtualBox
 
+それ以外に，HTK, SRILMのtarアーカイブが必要です．ユーザ登録等が必要になるため，各自でダウンロードをしてください．
+
+- [HTK](http://htk.eng.cam.ac.uk/download.shtml)
+  - HTK-3.4.1.tar.gz
+  - HTK-samples-3.4.1.tar.gz
+- [SRILM](http://www.speech.sri.com/projects/srilm/download.html)
+  - srilm-1.7.2.tar.gz
+
+# Install | インストール
+
+コマンドプロンプトまたは PowerShell で作業用のフォルダを開く．
+例えば，`C:\Users\(your userid)\Documents\OUSLP`など．
+
+~~~ cmd
+cd /D %USERPROFILE%\Documents\OUSLP
+~~~
+
+> 参考：`/D`はドライブも変更するためのオプションです．
+
+必要なファイルを作業フォルダの直下に配置する．
+
+- Dockerfile
+- HTK-3.4.1.tar.gz
+- HTK-samples-3.4.1.tar.gz
+- srilm-1.7.2.tar.gz
+
+`Dockerfile`を使って環境を作成する．途中でダウンロードをするためネットワーク接続が必要です．
+なお，環境によりますが20～30分は時間がかかります．
+
+~~~ cmd
+dokcer build -t ouslp/ouslp:2017 .
+~~~
+
+> 参考：最後のドット（現在のディレクトリ（のDockerfile））を忘れずに．
+> `-t xxxx`は名前を付けているだけなので適当に変えても良い
+
+# Run
+
+`docker`コマンドを使って起動する．いくつかの起動方法を紹介する．
+なお，`-it`オプションは`-i (interactive)`と`-t (pseudo-terminal)`の2つのオプションを意味しており，
+`--rm (remove when exit)`は1つのオプションである．
+
+- `bash`を起動する
+
+``` cmd
+docker run -it --rm ouslp/ouslp:2017 /bin/bash
+```
+
+- `bash`を起動する（ローカルディスクを共有）
+
+``` cmd
+docker run -it --rm -v $home/Documents:/work ouslp/ouslp:2017 /bin/bash
+```
+
+> Windowsの`$home/Documents`を，仮想化OS内の`/work`ディレクトリにマウント
