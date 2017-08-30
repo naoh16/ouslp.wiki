@@ -68,8 +68,13 @@ docker run -it --rm ouslp/ouslp:2017 /bin/bash
 
 - `bash`を起動する（ローカルディスクを共有）
 
+起動時にWindows側で Notification が出るので Share it を選択する．
+
 ``` cmd
 docker run -it --rm -v $home/Documents:/work ouslp/ouslp:2017 /bin/bash
 ```
 
-> Windowsの`$home/Documents`を，仮想化OS内の`/work`ディレクトリにマウント
+> 参考：Windowsの`$home/Documents`を，仮想化OS内の`/work`ディレクトリにマウント
+
+> Trouble Shooting: Share it を選択してもそのまま止まってしまう場合は，
+> Windows右下のタスクバーでDockerアイコンを右クリック --> Settings --> Share から`C:`にチェックを入れておくとよい． 
