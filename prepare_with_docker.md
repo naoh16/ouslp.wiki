@@ -50,7 +50,7 @@ cd /D %USERPROFILE%\Documents\OUSLP
 - srilm-1.7.2.tar.gz
 
 最後に`docker`コマンドで環境を作成する．途中でダウンロードをするためネットワーク接続が必要です．
-なお，環境によりますが20～30分は時間がかかります．
+なお，環境によりますが15～20分は時間がかかります．
 
 ~~~ cmd
 dokcer build -t ouslp/ouslp:2017 .
@@ -62,14 +62,14 @@ dokcer build -t ouslp/ouslp:2017 .
 # Run
 
 `docker`コマンドを使って起動する．いくつかの起動方法を紹介する．
-なお，`-it`オプションは`-i (interactive)`と`-t (pseudo-terminal)`の2つのオプションを意味しており，
-`--rm (remove when exit)`は1つのオプションである．
 
 ## bashを起動
 
 ``` cmd
 docker run -it --rm  ouslp/ouslp:2017 /bin/bash
 ```
+> 参考：`-it`オプションは`-i (interactive)`と`-t (pseudo-terminal)`の2つのオプション
+> 参考：`--rm (remove when exit)`は1つのオプションである．
 
 ## bashを起動（ローカルディスクを共有）
 
