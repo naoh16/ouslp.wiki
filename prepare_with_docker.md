@@ -28,30 +28,35 @@ Docker for Windows を使って環境構築する手順を説明します．
 
 # Install | インストール
 
-コマンドプロンプトまたは PowerShell で作業用のフォルダを開く．
+まず，PowerShellまたはコマンドプロンプト（cmd.exe）で作業用のフォルダを開く．
 例えば，`C:\Users\(your userid)\Documents\OUSLP`など．
 
+PowerShellの場合：
+~~~ powershell
+cd $home/Documents/OUSLP
+~~~
+
+cmd.exeの場合：
 ~~~ cmd
 cd /D %USERPROFILE%\Documents\OUSLP
 ~~~
-
 > 参考：`/D`はドライブも変更するためのオプションです．
 
-必要なファイルを作業フォルダの直下に配置する．
+続いて，必要なファイルを作業フォルダの直下に配置する．
 
 - Dockerfile
 - HTK-3.4.1.tar.gz
 - HTK-samples-3.4.1.tar.gz
 - srilm-1.7.2.tar.gz
 
-`Dockerfile`を使って環境を作成する．途中でダウンロードをするためネットワーク接続が必要です．
+最後に`docker`コマンドで環境を作成する．途中でダウンロードをするためネットワーク接続が必要です．
 なお，環境によりますが20～30分は時間がかかります．
 
 ~~~ cmd
 dokcer build -t ouslp/ouslp:2017 .
 ~~~
 
-> 参考：最後のドット（現在のディレクトリ（のDockerfile））を忘れずに．
+> 参考：最後のドット（現在のディレクトリ）を忘れずに．指定したディレクトリの Dockerfile を読みに行く．
 > `-t xxxx`は名前を付けているだけなので適当に変えても良い
 
 # Run
@@ -60,18 +65,24 @@ dokcer build -t ouslp/ouslp:2017 .
 なお，`-it`オプションは`-i (interactive)`と`-t (pseudo-terminal)`の2つのオプションを意味しており，
 `--rm (remove when exit)`は1つのオプションである．
 
-- `bash`を起動する
+## bashを起動
 
 ``` cmd
-docker run -it --rm ouslp/ouslp:2017 /bin/bash
+docker run -it --rm  ouslp/ouslp:2017 /bin/bash
 ```
 
-- `bash`を起動する（ローカルディスクを共有）
+## bashを起動（ローカルディスクを共有）
 
 起動時にWindows側で Notification が出るので Share it を選択する．
 
-``` cmd
+PowerShellの場合：
+``` powershell
 docker run -it --rm -v $home/Documents:/work ouslp/ouslp:2017 /bin/bash
+```
+
+cmd.exeの場合：
+``` cmd
+docker run -it --rm -v %USERPROFILE%/Documents:/work ouslp/ouslp:2017 /bin/bash
 ```
 
 > 参考：Windowsの`$home/Documents`を，仮想化OS内の`/work`ディレクトリにマウント
